@@ -351,10 +351,10 @@ deluxe-room-card-control-on: "#f2a33c"
 ## Development
 
 ```bash
-npm install
-npm run watch      # rebuild dist/ on change
-npm test           # vitest unit tests
-npm run lint       # eslint + prettier
+pnpm install
+pnpm run watch     # rebuild dist/ on change
+pnpm test          # vitest unit tests
+pnpm run lint      # eslint + prettier
 make update-version VERSION=x.y.z
 ```
 

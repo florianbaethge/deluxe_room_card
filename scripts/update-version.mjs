@@ -5,7 +5,7 @@
  * Usage: node scripts/update-version.mjs [new_version]
  *
  * The VERSION file in the project root is the source of truth. Synced targets:
- * package.json, package-lock.json; the bundle embeds the version at build time
+ * package.json (pnpm-lock.yaml does not store the version); the bundle embeds the version at build time
  * (rollup replaces __VERSION__ from the VERSION file).
  */
 
@@ -22,7 +22,7 @@ if (newVersion) {
 }
 const version = readFileSync("VERSION", "utf-8").trim();
 
-for (const file of ["package.json", "package-lock.json"]) {
+for (const file of ["package.json"]) {
   if (!existsSync(file)) continue;
   const data = JSON.parse(readFileSync(file, "utf-8"));
   data.version = version;
@@ -32,4 +32,4 @@ for (const file of ["package.json", "package-lock.json"]) {
 }
 
 console.log("Rebuilding bundle …");
-execSync("npm run build", { stdio: "inherit" });
+execSync("pnpm run build", { stdio: "inherit" });

@@ -16,16 +16,16 @@ endif
 
 # Test version consistency (part of the vitest suite)
 test-version:
-	@npx vitest run tests/version.test.ts
+	@pnpm exec vitest run tests/version.test.ts
 
 install:
-	npm install
+	pnpm install
 
 build:
-	npm run build
+	pnpm run build
 
 test:
-	npm test
+	pnpm test
 
 lint:
-	npm run lint && npm run typecheck
+	pnpm run lint && pnpm run typecheck
